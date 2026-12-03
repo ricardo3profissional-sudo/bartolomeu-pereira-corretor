@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1b2a">
+  <meta name="description" content="Bartolomeu Pereira — Consultoria imobiliária de alto padrão especializada em lotes e loteamentos com foco em segurança, localização e valorização.">
+  <meta name="robots" content="index, follow">
+  <title>Bartolomeu Pereira | Lotes e Loteamentos de Alto Padrão</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0d1b2a;
+      --navy-2: #162a40;
+      --navy-3: #223b57;
+      --gold: #c8a45d;
+      --gold-light: #e6d2a4;
+      --ink: #1a2634;
+      --muted: #5e6d7c;
+      --paper: #faf8f4;
+      --white: #ffffff;
+      --line: #e6e2d8;
+      --green: #16834b;
+      --shadow: 0 20px 55px rgba(13, 27, 42, .11);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--white);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    .container {
+      width: min(1160px, calc(100% - 44px));
+      margin-inline: auto;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      font-size: .74rem;
+      font-weight: 700;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: currentColor;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 {
+      font-family: "Manrope", sans-serif;
+      line-height: 1.14;
+      letter-spacing: -.035em;
+    }
+    h1 { font-size: clamp(2.2rem, 4.6vw, 3.85rem); font-weight: 800; }
+    h2 { font-size: clamp(1.85rem, 3.6vw, 2.95rem); font-weight: 800; }
+    h3 { font-size: 1.18rem; }
+
+    .section { padding: 92px 0; }
+    .section-heading { max-width: 700px; margin-bottom: 42px; }
+    .section-heading h2 { margin: 12px 0 14px; color: var(--navy); }
+    .section-heading p { color: var(--muted); font-size: 1.04rem; margin-bottom: 0; }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 24px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+      box-shadow: 0 12px 26px rgba(200, 164, 93, .24);
+    }
+    .btn-gold:hover { background: #d6b672; }
+    .btn-outline {
+      border-color: rgba(255, 255, 255, .38);
+      color: var(--white);
+    }
+    .btn-outline:hover { background: rgba(255, 255, 255, .09); }
+    .btn-navy {
+      background: var(--navy);
+      color: var(--white);
+    }
+    .btn-navy:hover { background: var(--navy-2); }
+
+    .topbar {
+      background: #08121d;
+      color: rgba(255, 255, 255, .78);
+      font-size: .78rem;
+      border-bottom: 1px solid rgba(200, 164, 93, .16);
+    }
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 9px 0;
+    }
+    .topbar strong { color: var(--gold-light); font-weight: 600; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, .96);
+      border-bottom: 1px solid rgba(13, 27, 42, .08);
+      backdrop-filter: blur(14px);
+    }
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      color: var(--gold);
+      font-family: "Manrope", sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    .brand-name {
+      display: block;
+      color: var(--navy);
+      font: 800 1.02rem "Manrope", sans-serif;
+      letter-spacing: .06em;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+    .brand-sub {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: .64rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      color: #495867;
+      font-size: .88rem;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav .btn { min-height: 44px; padding-inline: 18px; font-size: .85rem; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 12% 14%, rgba(200, 164, 93, .16), transparent 34%),
+        linear-gradient(145deg, #0b1724 0%, #102337 58%, #162e47 100%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.02fr;
+      gap: 44px;
+      align-items: center;
+      padding: 64px 0 74px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-copy { max-width: 580px; }
+    .hero h1 { margin: 16px 0 20px; }
+    .hero h1 em { color: var(--gold-light); font-style: normal; }
+    .hero-copy > p {
+      max-width: 540px;
+      color: rgba(255, 255, 255, .78);
+      font-size: 1.06rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .hero-note {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 22px;
+      color: rgba(255, 255, 255, .68);
+      font-size: .84rem;
+    }
+    .hero-note span { color: var(--gold-light); font-size: 1.05rem; }
+
+    .authority-card {
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(200, 164, 93, .32);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: 0 26px 65px rgba(0, 0, 0, .34);
+    }
+    .authority-img {
+      width: 100%;
+      height: auto;
+      max-height: 540px;
+      object-fit: contain;
+      border-radius: 14px;
+      background: #0c1826;
+    }
+    .authority-caption {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-left: 3px solid var(--gold);
+      background: var(--white);
+      color: var(--navy);
+      border-radius: 0 12px 12px 0;
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    .trust-strip {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+    .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 24px;
+      border-right: 1px solid var(--line);
+    }
+    .trust-item:first-child { padding-left: 0; }
+    .trust-item:last-child { border: 0; }
+    .trust-icon {
+      flex: 0 0 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #efe7d5;
+      color: var(--navy);
+      font-size: 1.08rem;
+    }
+    .trust-item strong { display: block; color: var(--navy); font-size: .92rem; }
+    .trust-item small { display: block; color: var(--muted); font-size: .79rem; }
+
+    .lots-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .lots-media {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .lots-photo {
+      width: 100%;
+      height: auto;
+      max-height: 480px;
+      object-fit: contain;
+      border-radius: 14px;
+    }
+    .lots-tag {
+      margin-top: 12px;
+      padding: 11px 15px;
+      background: var(--gold);
+      color: var(--navy);
+      border-radius: 12px;
+      font-size: .82rem;
+      font-weight: 800;
+    }
+    .lots-copy h2 { color: var(--navy); margin: 12px 0 16px; }
+    .lots-copy p { color: var(--muted); }
+    .lots-highlights {
+      display: grid;
+      gap: 10px;
+      margin: 22px 0;
+      color: var(--navy);
+      font-size: .92rem;
+      font-weight: 600;
+    }
+    .lots-highlights span::before {
+      content: "◆";
+      color: var(--gold);
+      margin-right: 10px;
+      font-size: .78rem;
+    }
+    .lots-callout {
+      padding: 18px 20px;
+      border-left: 3px solid var(--gold);
+      background: var(--paper);
+      color: #4f5e6d;
+      border-radius: 0 12px 12px 0;
+      font-size: .92rem;
+    }
+    .lots-callout strong { color: var(--navy); }
+
+    .steps-section { background: var(--paper); }
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .step-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      padding: 24px 22px;
+    }
+    .step-number {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--gold-light);
+      font: 800 .88rem "Manrope", sans-serif;
+    }
+    .step-card h3 { color: var(--navy); margin: 18px 0 8px; }
+    .step-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+
+    .soft-section { background: var(--navy); color: var(--white); }
+    .soft-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .soft-section h2 { margin: 12px 0 16px; }
+    .soft-section .lead { color: rgba(255, 255, 255, .74); font-size: 1.03rem; }
+    .soft-list { display: grid; gap: 15px; margin-top: 26px; }
+    .soft-list div { display: flex; gap: 12px; color: rgba(255, 255, 255, .86); }
+    .check { color: var(--gold-light); font-weight: 800; }
+    .quote-card {
+      padding: 34px;
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(200, 164, 93, .28);
+      border-radius: var(--radius);
+    }
+    .quote-mark { color: var(--gold); font: 3.5rem Georgia, serif; line-height: .8; }
+    .quote-card blockquote {
+      margin: 14px 0 20px;
+      font: 600 1.32rem/1.45 "Manrope", sans-serif;
+    }
+    .quote-card p { margin: 0; color: rgba(255, 255, 255, .66); font-size: .88rem; }
+
+    .form-section { background: var(--paper); }
+    .form-layout { display: grid; grid-template-columns: .78fr 1.22fr; gap: 52px; align-items: start; }
+    .form-intro h2 { color: var(--navy); margin: 12px 0 16px; }
+    .form-intro p { color: var(--muted); }
+    .form-points { display: grid; gap: 12px; margin-top: 24px; color: #4c5b6a; font-size: .9rem; }
+    .form-points span::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 800;
+      margin-right: 9px;
+    }
+    .lead-form {
+      padding: 34px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .lead-form h3 { color: var(--navy); font-size: 1.42rem; margin-bottom: 6px; }
+    .form-subtitle { color: var(--muted); font-size: .88rem; margin-bottom: 24px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #2f4050; font-size: .82rem; font-weight: 700; }
+    .field input, .field select {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 13px;
+      color: var(--ink);
+      background: #ffffff;
+      border: 1px solid #d9dde2;
+      border-radius: 10px;
+      outline: none;
+    }
+    .field input:focus, .field select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(200, 164, 93, .16);
+    }
+    .form-consent { margin: 16px 0 18px; color: var(--muted); font-size: .76rem; }
+    .lead-form .btn { width: 100%; border: 0; }
+    .form-feedback { min-height: 20px; margin: 12px 0 0; color: #a34b28; font-size: .82rem; }
+
+    .faq-list { max-width: 850px; display: grid; gap: 12px; }
+    details {
+      padding: 20px 22px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+    }
+    summary {
+      color: var(--navy);
+      cursor: pointer;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--gold); font-size: 1.3rem; line-height: 1; }
+    details[open] summary::after { content: "−"; }
+    details p { margin: 12px 0 0; color: var(--muted); font-size: .92rem; }
+
+    .closing {
+      padding: 74px 0;
+      color: var(--white);
+      text-align: center;
+      background: linear-gradient(125deg, var(--navy), #1c3854);
+    }
+    .closing h2 { max-width: 740px; margin: 0 auto 16px; }
+    .closing p { color: rgba(255, 255, 255, .74); max-width: 600px; margin: 0 auto 26px; }
+
+    footer {
+      padding: 40px 0 24px;
+      background: #08121d;
+      color: rgba(255, 255, 255, .66);
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 32px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid rgba(255, 255, 255, .12);
+    }
+    footer .brand-name { color: var(--white); }
+    footer .brand-sub { color: rgba(255, 255, 255, .52); }
+    .footer-info { text-align: right; font-size: .84rem; }
+    .footer-info strong { color: var(--gold-light); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 20px;
+      font-size: .74rem;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      z-index: 30;
+      right: 20px;
+      bottom: 20px;
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      background: #1eae63;
+      border-radius: 50%;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, .24);
+      font-size: 1.5rem;
+      transition: transform .2s ease;
+    }
+    .whatsapp-float:hover { transform: translateY(-3px) scale(1.03); }
+
+    @media (max-width: 920px) {
+      .nav-links { display: none; }
+      .hero-grid, .lots-grid, .soft-grid, .form-layout { grid-template-columns: 1fr; gap: 36px; }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 32px, 520px); }
+      .topbar-inner { justify-content: center; text-align: center; }
+      .topbar-inner span:last-child { display: none; }
+      .nav { min-height: 70px; }
+      .nav .btn { min-height: 42px; padding-inline: 14px; font-size: .78rem; }
+      .hero-grid { padding: 44px 0 54px; gap: 28px; }
+      .authority-card { padding: 10px; }
+      .authority-img { max-height: none; }
+      .authority-caption { font-size: .8rem; }
+      .trust-grid { grid-template-columns: 1fr; padding: 8px 0; }
+      .trust-item, .trust-item:first-child {
+        padding: 13px 0;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .trust-item:last-child { border-bottom: 0; }
+      .section { padding: 68px 0; }
+      .lots-media { padding: 10px; }
+      .lots-photo { max-height: none; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .step-card, .quote-card { padding: 22px; }
+      .lead-form { padding: 24px 18px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .footer-top, .footer-bottom { flex-direction: column; }
+      .footer-info { text-align: left; }
+      .footer-bottom { gap: 8px; }
+      .whatsapp-float { right: 16px; bottom: 16px; width: 52px; height: 52px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span><strong>Bartolomeu Pereira</strong> • Especialista em Lotes e Loteamentos</span>
+      <span>Consultoria imobiliária de alto padrão</span>
+    </div>
+  </div>
+
+  <header>
+    <nav class="container nav" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" aria-label="Bartolomeu Pereira - início">
+        <span class="brand-mark">B</span>
+        <span>
+          <span class="brand-name">Bartolomeu Pereira</span>
+          <span class="brand-sub">Lotes &amp; Investimentos</span>
+        </span>
+      </a>
+      <div class="nav-links">
+        <a href="#loteamentos">Loteamentos</a>
+        <a href="#etapas">Como funciona</a>
+        <a href="#autoridade">Atendimento</a>
+        <a href="#duvidas">Dúvidas</a>
+      </div>
+      <a class="btn btn-navy" href="#pre-cadastro">Avaliar lotes <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Lotes e loteamentos com critério</span>
+          <h1>Seu futuro começa com a <em>escolha certa</em> do terreno.</h1>
+          <p>Sou Bartolomeu Pereira, corretor especializado na venda de lotes. Ajudo você a encontrar o terreno ideal — seja para construir o projeto da sua família ou investir com foco em valorização — com segurança jurídica e clareza.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#pre-cadastro">Quero conhecer os lotes disponíveis <span aria-hidden="true">→</span></a>
+            <a class="btn btn-outline" href="#loteamentos">Ver loteamentos</a>
+          </div>
+          <div class="hero-note">
+            <span aria-hidden="true">✦</span>
+            Atendimento consultivo, transparente e focado no seu objetivo.
+          </div>
+        </div>
+
+        <div class="authority-card">
+          <img
+            class="authority-img"
+            src="1000739252.jpg"
+            alt="Bartolomeu Pereira — Corretor de Alto Padrão especializado em lotes e investimentos"
+            fetchpriority="high"
+          >
+          <div class="authority-caption">
+            Bartolomeu Pereira • Orientação segura para construir ou investir em lotes.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Diferenciais do atendimento">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <span class="trust-icon" aria-hidden="true">✓</span>
+          <span><strong>Compra segura</strong><small>Análise clara da documentação e do empreendimento.</small></span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon" aria-hidden="true">◈</span>
+          <span><strong>Atendimento personalizado</strong><small>Foco no seu perfil: moradia ou investimento.</small></span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon" aria-hidden="true">↗</span>
+          <span><strong>Potencial de valorização</strong><small>Seleção criteriosa de áreas e loteamentos.</small></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="loteamentos">
+      <div class="container lots-grid">
+        <div class="lots-media">
+          <img
+            class="lots-photo"
+            src="1000739200.jpg"
+            alt="Vista aérea de loteamento planejado com quadras, ruas abertas e áreas verdes"
+            loading="lazy"
+          >
+          <div class="lots-tag">Loteamentos planejados • Escolha de quadras e lotes</div>
+        </div>
+
+        <div cla
