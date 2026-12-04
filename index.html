@@ -1,519 +1,269 @@
-<!DOCTYPE html>
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0d1b2a">
-  <meta name="description" content="Bartolomeu Pereira — Consultoria imobiliária de alto padrão especializada em lotes e loteamentos com foco em segurança, localização e valorização.">
-  <meta name="robots" content="index, follow">
-  <title>Bartolomeu Pereira | Lotes e Loteamentos de Alto Padrão</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#183b2d">
+  <meta name="description" content="Encontre seu lote em Aparecida de Goiânia, Goiânia, Abadia de Goiás, Aragoiânia, Trindade e região com atendimento próximo e transparente de Bartolomeu Pereira.">
+  <title>Bartolomeu Pereira | Lotes e terrenos com confiança</title>
   <style>
     :root {
-      --navy: #0d1b2a;
-      --navy-2: #162a40;
-      --navy-3: #223b57;
-      --gold: #c8a45d;
-      --gold-light: #e6d2a4;
-      --ink: #1a2634;
-      --muted: #5e6d7c;
-      --paper: #faf8f4;
-      --white: #ffffff;
-      --line: #e6e2d8;
-      --green: #16834b;
-      --shadow: 0 20px 55px rgba(13, 27, 42, .11);
-      --radius: 20px;
+      --forest: #183b2d;
+      --forest-deep: #10291f;
+      --moss: #607b5c;
+      --sage: #a9b69b;
+      --cream: #f5f2e9;
+      --paper: #fffdf8;
+      --sand: #e6dfcf;
+      --ink: #202a24;
+      --muted: #68736b;
+      --gold: #c4a66a;
+      --white: #fff;
+      --shadow: 0 18px 50px rgba(18, 43, 31, .12);
+      --radius: 22px;
     }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
       color: var(--ink);
-      background: var(--white);
-      font-family: "DM Sans", sans-serif;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
+      background: var(--paper);
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
     }
-    img { display: block; max-width: 100%; }
+    img { display: block; max-width: 100%; height: auto; }
     a { color: inherit; text-decoration: none; }
-    button, input, select { font: inherit; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-
-    .container {
-      width: min(1160px, calc(100% - 44px));
-      margin-inline: auto;
-    }
+    button, input, select, textarea { font: inherit; }
+    .container { width: min(1140px, calc(100% - 40px)); margin-inline: auto; }
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--gold);
-      text-transform: uppercase;
-      letter-spacing: .15em;
-      font-size: .74rem;
-      font-weight: 700;
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--moss); font-size: .76rem; font-weight: 800;
+      letter-spacing: .16em; text-transform: uppercase;
     }
-    .eyebrow::before {
-      content: "";
-      width: 26px;
-      height: 1px;
-      background: currentColor;
-    }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--gold); }
     h1, h2, h3, p { margin-top: 0; }
-    h1, h2, h3 {
-      font-family: "Manrope", sans-serif;
-      line-height: 1.14;
-      letter-spacing: -.035em;
-    }
-    h1 { font-size: clamp(2.2rem, 4.6vw, 3.85rem); font-weight: 800; }
-    h2 { font-size: clamp(1.85rem, 3.6vw, 2.95rem); font-weight: 800; }
-    h3 { font-size: 1.18rem; }
-
-    .section { padding: 92px 0; }
-    .section-heading { max-width: 700px; margin-bottom: 42px; }
-    .section-heading h2 { margin: 12px 0 14px; color: var(--navy); }
-    .section-heading p { color: var(--muted); font-size: 1.04rem; margin-bottom: 0; }
-
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; line-height: 1.12; }
+    h1 { font-size: clamp(2.6rem, 5.6vw, 5rem); letter-spacing: -.045em; }
+    h2 { font-size: clamp(2rem, 4vw, 3.35rem); letter-spacing: -.035em; }
+    .section-intro { max-width: 660px; color: var(--muted); font-size: 1.04rem; }
     .btn {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      min-height: 52px;
-      padding: 0 24px;
-      border: 1px solid transparent;
-      border-radius: 999px;
-      font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 54px; padding: 14px 23px; border: 1px solid transparent;
+      border-radius: 999px; background: var(--forest); color: var(--white);
+      font-weight: 750; transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
       cursor: pointer;
-      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
     }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-gold {
-      background: var(--gold);
-      color: var(--navy);
-      box-shadow: 0 12px 26px rgba(200, 164, 93, .24);
-    }
-    .btn-gold:hover { background: #d6b672; }
-    .btn-outline {
-      border-color: rgba(255, 255, 255, .38);
-      color: var(--white);
-    }
-    .btn-outline:hover { background: rgba(255, 255, 255, .09); }
-    .btn-navy {
-      background: var(--navy);
-      color: var(--white);
-    }
-    .btn-navy:hover { background: var(--navy-2); }
-
-    .topbar {
-      background: #08121d;
-      color: rgba(255, 255, 255, .78);
-      font-size: .78rem;
-      border-bottom: 1px solid rgba(200, 164, 93, .16);
-    }
-    .topbar-inner {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 9px 0;
-    }
-    .topbar strong { color: var(--gold-light); font-weight: 600; }
-
+    .btn:hover { transform: translateY(-2px); background: var(--forest-deep); box-shadow: 0 12px 25px rgba(16,41,31,.18); }
+    .btn-light { background: var(--paper); color: var(--forest); }
+    .btn-light:hover { background: var(--cream); color: var(--forest-deep); }
+    .btn-outline { border-color: rgba(255,255,255,.45); background: transparent; color: var(--white); }
+    .btn-outline:hover { background: rgba(255,255,255,.1); }
+    .topbar { background: var(--forest-deep); color: #e9eee8; font-size: .83rem; }
+    .topbar-inner { min-height: 38px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .topbar span { opacity: .9; }
     header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, .96);
-      border-bottom: 1px solid rgba(13, 27, 42, .08);
-      backdrop-filter: blur(14px);
+      position: sticky; top: 0; z-index: 50; background: rgba(255,253,248,.94);
+      border-bottom: 1px solid rgba(24,59,45,.08); backdrop-filter: blur(14px);
     }
-    .nav {
-      min-height: 78px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .brand { display: inline-flex; align-items: center; gap: 12px; }
+    .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 220px; }
     .brand-mark {
-      width: 42px;
-      height: 42px;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--gold);
-      border-radius: 50%;
-      color: var(--gold);
-      font-family: "Manrope", sans-serif;
-      font-weight: 800;
-      font-size: 1rem;
+      width: 43px; height: 43px; display: grid; place-items: center;
+      border: 1px solid var(--gold); border-radius: 50%; color: var(--gold);
+      font-family: Georgia, serif; font-size: 1.25rem; font-weight: 700;
     }
-    .brand-name {
-      display: block;
-      color: var(--navy);
-      font: 800 1.02rem "Manrope", sans-serif;
-      letter-spacing: .06em;
-      line-height: 1.1;
-      text-transform: uppercase;
-    }
-    .brand-sub {
-      display: block;
-      margin-top: 3px;
-      color: var(--muted);
-      font-size: .64rem;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 26px;
-      color: #495867;
-      font-size: .88rem;
-      font-weight: 600;
-    }
-    .nav-links a:hover { color: var(--gold); }
-    .nav .btn { min-height: 44px; padding-inline: 18px; font-size: .85rem; }
+    .brand strong { display: block; color: var(--forest); font-family: Georgia, serif; font-size: 1.08rem; letter-spacing: .01em; }
+    .brand small { display: block; color: var(--muted); font-size: .66rem; letter-spacing: .13em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 26px; color: #46534a; font-size: .91rem; font-weight: 650; }
+    .nav-links a:hover { color: var(--moss); }
+    .nav .btn { min-height: 46px; padding: 10px 18px; font-size: .88rem; }
+    .menu-toggle { display: none; border: 0; background: transparent; color: var(--forest); font-size: 1.7rem; cursor: pointer; }
 
-    .hero {
-      position: relative;
-      overflow: hidden;
-      color: var(--white);
-      background:
-        radial-gradient(circle at 12% 14%, rgba(200, 164, 93, .16), transparent 34%),
-        linear-gradient(145deg, #0b1724 0%, #102337 58%, #162e47 100%);
+    .hero { overflow: hidden; padding: 54px 0 62px; background: var(--cream); }
+    .hero-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 54px; }
+    .hero-copy { padding: 24px 0; }
+    .hero h1 { margin: 18px 0 22px; color: var(--forest-deep); }
+    .hero h1 em { color: var(--moss); font-style: normal; }
+    .hero-copy > p { max-width: 520px; color: #5f6b61; font-size: 1.1rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 24px; color: #657168; font-size: .85rem; }
+    .hero-note b { color: var(--forest); }
+    .hero-visual { position: relative; }
+    .hero-visual img {
+      width: 100%; height: auto; max-width: 100%; object-fit: contain;
+      border-radius: 18px; box-shadow: var(--shadow);
     }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.02fr;
-      gap: 44px;
-      align-items: center;
-      padding: 64px 0 74px;
-      position: relative;
-      z-index: 1;
-    }
-    .hero-copy { max-width: 580px; }
-    .hero h1 { margin: 16px 0 20px; }
-    .hero h1 em { color: var(--gold-light); font-style: normal; }
-    .hero-copy > p {
-      max-width: 540px;
-      color: rgba(255, 255, 255, .78);
-      font-size: 1.06rem;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 28px;
-    }
-    .hero-note {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      margin-top: 22px;
-      color: rgba(255, 255, 255, .68);
-      font-size: .84rem;
-    }
-    .hero-note span { color: var(--gold-light); font-size: 1.05rem; }
-
-    .authority-card {
-      background: rgba(255, 255, 255, .04);
-      border: 1px solid rgba(200, 164, 93, .32);
-      border-radius: 22px;
-      padding: 14px;
-      box-shadow: 0 26px 65px rgba(0, 0, 0, .34);
-    }
-    .authority-img {
-      width: 100%;
-      height: auto;
-      max-height: 540px;
-      object-fit: contain;
-      border-radius: 14px;
-      background: #0c1826;
-    }
-    .authority-caption {
-      margin-top: 12px;
-      padding: 12px 16px;
-      border-left: 3px solid var(--gold);
-      background: var(--white);
-      color: var(--navy);
-      border-radius: 0 12px 12px 0;
-      font-size: .84rem;
-      font-weight: 700;
-    }
-
-    .trust-strip {
-      background: var(--paper);
-      border-bottom: 1px solid var(--line);
-    }
-    .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
-    .trust-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 24px;
-      border-right: 1px solid var(--line);
-    }
-    .trust-item:first-child { padding-left: 0; }
-    .trust-item:last-child { border: 0; }
-    .trust-icon {
-      flex: 0 0 42px;
-      height: 42px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: #efe7d5;
-      color: var(--navy);
-      font-size: 1.08rem;
-    }
-    .trust-item strong { display: block; color: var(--navy); font-size: .92rem; }
-    .trust-item small { display: block; color: var(--muted); font-size: .79rem; }
-
-    .lots-grid {
-      display: grid;
-      grid-template-columns: 1.05fr .95fr;
-      gap: 56px;
-      align-items: center;
-    }
-    .lots-media {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 14px;
+    .hero-caption {
+      position: absolute; right: -18px; bottom: 22px; max-width: 230px;
+      padding: 17px 20px; border: 1px solid rgba(255,255,255,.55);
+      border-radius: 15px; background: rgba(24,59,45,.94); color: var(--white);
       box-shadow: var(--shadow);
     }
-    .lots-photo {
-      width: 100%;
-      height: auto;
-      max-height: 480px;
-      object-fit: contain;
-      border-radius: 14px;
-    }
-    .lots-tag {
-      margin-top: 12px;
-      padding: 11px 15px;
-      background: var(--gold);
-      color: var(--navy);
-      border-radius: 12px;
-      font-size: .82rem;
-      font-weight: 800;
-    }
-    .lots-copy h2 { color: var(--navy); margin: 12px 0 16px; }
+    .hero-caption strong { display: block; color: #e5d1a5; font-family: Georgia, serif; font-size: 1.15rem; }
+    .hero-caption span { font-size: .82rem; opacity: .9; }
+
+    .trust-strip { background: var(--forest); color: var(--white); }
+    .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .trust-item { display: flex; align-items: center; gap: 13px; padding: 25px 20px; border-right: 1px solid rgba(255,255,255,.13); }
+    .trust-item:last-child { border-right: 0; }
+    .trust-icon { color: #d7c18f; font-size: 1.45rem; }
+    .trust-item strong { display: block; font-size: .92rem; }
+    .trust-item small { display: block; color: #c4d0c6; font-size: .76rem; }
+
+    section { padding: 96px 0; }
+    .section-heading { max-width: 720px; margin-bottom: 38px; }
+    .section-heading h2 { margin: 14px 0 16px; color: var(--forest-deep); }
+    .lots-section { background: var(--paper); }
+    .lots-grid { display: grid; grid-template-columns: 1fr .82fr; gap: 48px; align-items: center; }
+    .lots-photo { overflow: hidden; border-radius: var(--radius); background: var(--cream); box-shadow: var(--shadow); }
+    .lots-photo img { width: 100%; height: auto; max-width: 100%; object-fit: contain; }
+    .lots-copy h2 { color: var(--forest-deep); margin: 14px 0 18px; }
     .lots-copy p { color: var(--muted); }
-    .lots-highlights {
-      display: grid;
-      gap: 10px;
-      margin: 22px 0;
-      color: var(--navy);
-      font-size: .92rem;
-      font-weight: 600;
-    }
-    .lots-highlights span::before {
-      content: "◆";
-      color: var(--gold);
-      margin-right: 10px;
-      font-size: .78rem;
-    }
-    .lots-callout {
-      padding: 18px 20px;
-      border-left: 3px solid var(--gold);
-      background: var(--paper);
-      color: #4f5e6d;
-      border-radius: 0 12px 12px 0;
-      font-size: .92rem;
-    }
-    .lots-callout strong { color: var(--navy); }
+    .check-list { display: grid; gap: 13px; margin: 25px 0 30px; padding: 0; list-style: none; }
+    .check-list li { display: flex; align-items: flex-start; gap: 11px; color: #46534a; }
+    .check-list li::before { content: "✓"; flex: 0 0 23px; width: 23px; height: 23px; display: grid; place-items: center; border-radius: 50%; background: #e8eee4; color: var(--forest); font-weight: 900; font-size: .8rem; }
 
-    .steps-section { background: var(--paper); }
-    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .step-card {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 17px;
-      padding: 24px 22px;
-    }
-    .step-number {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--navy);
-      color: var(--gold-light);
-      font: 800 .88rem "Manrope", sans-serif;
-    }
-    .step-card h3 { color: var(--navy); margin: 18px 0 8px; }
-    .step-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .areas { background: var(--cream); }
+    .areas-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 34px; }
+    .areas-head .section-heading { margin-bottom: 0; }
+    .area-tags { display: flex; flex-wrap: wrap; gap: 12px; }
+    .area-tag { padding: 13px 18px; border: 1px solid #d9dfd3; border-radius: 999px; background: rgba(255,255,255,.62); color: var(--forest); font-weight: 700; font-size: .9rem; }
 
-    .soft-section { background: var(--navy); color: var(--white); }
-    .soft-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
-    .soft-section h2 { margin: 12px 0 16px; }
-    .soft-section .lead { color: rgba(255, 255, 255, .74); font-size: 1.03rem; }
-    .soft-list { display: grid; gap: 15px; margin-top: 26px; }
-    .soft-list div { display: flex; gap: 12px; color: rgba(255, 255, 255, .86); }
-    .check { color: var(--gold-light); font-weight: 800; }
-    .quote-card {
-      padding: 34px;
-      background: rgba(255, 255, 255, .06);
-      border: 1px solid rgba(200, 164, 93, .28);
-      border-radius: var(--radius);
-    }
-    .quote-mark { color: var(--gold); font: 3.5rem Georgia, serif; line-height: .8; }
-    .quote-card blockquote {
-      margin: 14px 0 20px;
-      font: 600 1.32rem/1.45 "Manrope", sans-serif;
-    }
-    .quote-card p { margin: 0; color: rgba(255, 255, 255, .66); font-size: .88rem; }
+    .steps { background: var(--forest-deep); color: var(--white); }
+    .steps .eyebrow { color: #d7c18f; }
+    .steps h2 { color: var(--white); }
+    .steps .section-intro { color: #c6d1c8; }
+    .step-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 42px; }
+    .step-card { padding: 25px 22px; border: 1px solid rgba(255,255,255,.15); border-radius: 18px; background: rgba(255,255,255,.045); }
+    .step-number { display: inline-grid; place-items: center; width: 38px; height: 38px; margin-bottom: 22px; border-radius: 50%; background: #d7c18f; color: var(--forest-deep); font-weight: 850; }
+    .step-card h3 { margin-bottom: 10px; color: #f7f3e9; font-size: 1.3rem; }
+    .step-card p { margin: 0; color: #c4d0c6; font-size: .91rem; }
 
-    .form-section { background: var(--paper); }
-    .form-layout { display: grid; grid-template-columns: .78fr 1.22fr; gap: 52px; align-items: start; }
-    .form-intro h2 { color: var(--navy); margin: 12px 0 16px; }
-    .form-intro p { color: var(--muted); }
-    .form-points { display: grid; gap: 12px; margin-top: 24px; color: #4c5b6a; font-size: .9rem; }
-    .form-points span::before {
-      content: "✓";
-      color: var(--green);
-      font-weight: 800;
-      margin-right: 9px;
-    }
-    .lead-form {
-      padding: 34px;
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-    .lead-form h3 { color: var(--navy); font-size: 1.42rem; margin-bottom: 6px; }
-    .form-subtitle { color: var(--muted); font-size: .88rem; margin-bottom: 24px; }
+    .about { background: var(--paper); }
+    .about-box { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; align-items: center; padding: 52px; border: 1px solid #e9e5db; border-radius: 28px; background: #faf8f1; }
+    .about-emblem { min-height: 245px; display: grid; place-items: center; border-radius: 20px; background: var(--forest); color: #e3d0a2; text-align: center; }
+    .about-emblem .initials { font-family: Georgia, serif; font-size: 5rem; line-height: 1; }
+    .about-emblem span:last-child { display: block; margin-top: 10px; color: #f5f2e9; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; }
+    .about-copy h2 { margin: 14px 0 18px; color: var(--forest-deep); }
+    .about-copy p { color: var(--muted); }
+
+    .lead-section { background: var(--cream); }
+    .lead-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 52px; align-items: start; }
+    .lead-copy h2 { margin: 14px 0 18px; color: var(--forest-deep); }
+    .lead-copy p { color: var(--muted); }
+    .lead-promise { margin-top: 28px; padding: 18px 20px; border-left: 3px solid var(--gold); background: rgba(255,255,255,.55); color: #4c5a50; font-family: Georgia, serif; font-size: 1.08rem; }
+    .lead-form { padding: 34px; border: 1px solid #e7e2d7; border-radius: 23px; background: var(--paper); box-shadow: var(--shadow); }
+    .lead-form h3 { margin-bottom: 7px; color: var(--forest); font-size: 1.65rem; }
+    .form-subtitle { margin-bottom: 24px; color: var(--muted); font-size: .9rem; }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field { display: grid; gap: 7px; }
     .field.full { grid-column: 1 / -1; }
-    .field label { color: #2f4050; font-size: .82rem; font-weight: 700; }
-    .field input, .field select {
-      width: 100%;
-      min-height: 48px;
-      padding: 0 13px;
-      color: var(--ink);
-      background: #ffffff;
-      border: 1px solid #d9dde2;
-      border-radius: 10px;
-      outline: none;
+    .field label { color: #405046; font-size: .82rem; font-weight: 750; }
+    .field input, .field select, .field textarea {
+      width: 100%; min-height: 49px; padding: 12px 14px; border: 1px solid #d9ded5;
+      border-radius: 10px; outline: none; background: #fff; color: var(--ink);
     }
-    .field input:focus, .field select:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(200, 164, 93, .16);
-    }
-    .form-consent { margin: 16px 0 18px; color: var(--muted); font-size: .76rem; }
-    .lead-form .btn { width: 100%; border: 0; }
-    .form-feedback { min-height: 20px; margin: 12px 0 0; color: #a34b28; font-size: .82rem; }
+    .field textarea { min-height: 88px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--moss); box-shadow: 0 0 0 3px rgba(96,123,92,.12); }
+    .form-submit { width: 100%; margin-top: 20px; }
+    .privacy-note { margin: 12px 0 0; color: #7a847c; font-size: .75rem; text-align: center; }
 
-    .faq-list { max-width: 850px; display: grid; gap: 12px; }
-    details {
-      padding: 20px 22px;
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 13px;
-    }
-    summary {
-      color: var(--navy);
-      cursor: pointer;
-      font-weight: 700;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; color: var(--gold); font-size: 1.3rem; line-height: 1; }
-    details[open] summary::after { content: "−"; }
-    details p { margin: 12px 0 0; color: var(--muted); font-size: .92rem; }
+    .faq { background: var(--paper); }
+    .faq-wrap { max-width: 850px; margin-inline: auto; }
+    .faq details { border-bottom: 1px solid #e7e6df; }
+    .faq summary { position: relative; padding: 21px 42px 21px 0; color: var(--forest); font-weight: 750; cursor: pointer; list-style: none; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; position: absolute; right: 4px; top: 16px; color: var(--moss); font-size: 1.5rem; font-weight: 400; }
+    .faq details[open] summary::after { content: "−"; }
+    .faq details p { max-width: 760px; padding: 0 35px 18px 0; color: var(--muted); }
 
-    .closing {
-      padding: 74px 0;
-      color: var(--white);
-      text-align: center;
-      background: linear-gradient(125deg, var(--navy), #1c3854);
-    }
-    .closing h2 { max-width: 740px; margin: 0 auto 16px; }
-    .closing p { color: rgba(255, 255, 255, .74); max-width: 600px; margin: 0 auto 26px; }
-
-    footer {
-      padding: 40px 0 24px;
-      background: #08121d;
-      color: rgba(255, 255, 255, .66);
-    }
-    .footer-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 32px;
-      padding-bottom: 26px;
-      border-bottom: 1px solid rgba(255, 255, 255, .12);
-    }
-    footer .brand-name { color: var(--white); }
-    footer .brand-sub { color: rgba(255, 255, 255, .52); }
-    .footer-info { text-align: right; font-size: .84rem; }
-    .footer-info strong { color: var(--gold-light); }
-    .footer-bottom {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      padding-top: 20px;
-      font-size: .74rem;
-    }
-
+    .closing { padding: 76px 0; background: var(--forest); color: var(--white); text-align: center; }
+    .closing h2 { max-width: 780px; margin: 0 auto 18px; color: var(--white); }
+    .closing p { max-width: 620px; margin: 0 auto 27px; color: #d2ddd3; }
+    footer { padding: 34px 0; background: var(--forest-deep); color: #d0d9d1; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+    .footer-brand strong { display: block; color: var(--white); font-family: Georgia, serif; font-size: 1.1rem; }
+    .footer-brand span, .footer-legal { color: #aebbb0; font-size: .78rem; }
+    .creci { margin-top: 6px; color: #d7c18f; font-size: .78rem; }
     .whatsapp-float {
-      position: fixed;
-      z-index: 30;
-      right: 20px;
-      bottom: 20px;
-      width: 56px;
-      height: 56px;
-      display: grid;
-      place-items: center;
-      color: #ffffff;
-      background: #1eae63;
-      border-radius: 50%;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, .24);
-      font-size: 1.5rem;
-      transition: transform .2s ease;
+      position: fixed; right: 22px; bottom: 22px; z-index: 60;
+      display: grid; place-items: center; width: 58px; height: 58px;
+      border: 2px solid rgba(255,255,255,.8); border-radius: 50%;
+      background: #218b55; color: white; font-size: 1.55rem;
+      box-shadow: 0 10px 28px rgba(0,0,0,.22); transition: transform .2s ease;
     }
-    .whatsapp-float:hover { transform: translateY(-3px) scale(1.03); }
+    .whatsapp-float:hover { transform: translateY(-4px); }
 
-    @media (max-width: 920px) {
-      .nav-links { display: none; }
-      .hero-grid, .lots-grid, .soft-grid, .form-layout { grid-template-columns: 1fr; gap: 36px; }
-      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 900px) {
+      .hero-grid, .lots-grid, .lead-grid { grid-template-columns: 1fr; }
+      .hero-grid { gap: 25px; }
+      .hero-copy { padding-bottom: 0; }
+      .hero-visual { max-width: 760px; margin-inline: auto; }
+      .lots-grid { gap: 30px; }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .trust-item:nth-child(2) { border-right: 0; }
+      .trust-item:nth-child(-n+2) { border-bottom: 1px solid rgba(255,255,255,.13); }
+      .step-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-box { grid-template-columns: 1fr; padding: 35px; }
+      .about-emblem { min-height: 190px; }
+      .areas-head { display: block; }
     }
     @media (max-width: 680px) {
-      .container { width: min(100% - 32px, 520px); }
-      .topbar-inner { justify-content: center; text-align: center; }
+      .container { width: min(100% - 30px, 540px); }
+      .topbar-inner { justify-content: center; text-align: center; min-height: 34px; }
       .topbar-inner span:last-child { display: none; }
-      .nav { min-height: 70px; }
-      .nav .btn { min-height: 42px; padding-inline: 14px; font-size: .78rem; }
-      .hero-grid { padding: 44px 0 54px; gap: 28px; }
-      .authority-card { padding: 10px; }
-      .authority-img { max-height: none; }
-      .authority-caption { font-size: .8rem; }
-      .trust-grid { grid-template-columns: 1fr; padding: 8px 0; }
-      .trust-item, .trust-item:first-child {
-        padding: 13px 0;
-        border-right: 0;
-        border-bottom: 1px solid var(--line);
+      .nav { min-height: 70px; gap: 12px; }
+      .brand { min-width: 0; gap: 9px; }
+      .brand-mark { width: 38px; height: 38px; font-size: 1.1rem; }
+      .brand strong { font-size: .98rem; }
+      .brand small { font-size: .58rem; }
+      .nav .btn { display: none; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: 70px; left: 0; right: 0;
+        padding: 18px 22px 22px; flex-direction: column; align-items: stretch; gap: 0;
+        background: var(--paper); border-bottom: 1px solid #e8e5dc; box-shadow: 0 15px 20px rgba(0,0,0,.07);
       }
-      .trust-item:last-child { border-bottom: 0; }
-      .section { padding: 68px 0; }
-      .lots-media { padding: 10px; }
-      .lots-photo { max-height: none; }
-      .steps-grid { grid-template-columns: 1fr; }
-      .step-card, .quote-card { padding: 22px; }
-      .lead-form { padding: 24px 18px; }
-      .form-grid { grid-template-columns: 1fr; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 4px; border-bottom: 1px solid #efede7; }
+      .hero { padding: 38px 0 42px; }
+      .hero-grid { gap: 26px; }
+      .hero-copy { padding: 0; }
+      h1 { font-size: clamp(2.45rem, 12vw, 3.5rem); }
+      h2 { font-size: clamp(1.9rem, 9vw, 2.55rem); }
+      .hero-copy > p { font-size: 1rem; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; }
+      .hero-actions .btn { width: 100%; }
+      .hero-visual img { width: 100%; height: auto; max-width: 100%; object-fit: contain; border-radius: 13px; }
+      .hero-caption { position: static; max-width: none; margin: 12px 0 0; padding: 13px 16px; }
+      .hero-caption strong { font-size: 1rem; }
+      .trust-grid { grid-template-columns: 1fr 1fr; }
+      .trust-item { padding: 17px 10px; gap: 9px; }
+      .trust-item strong { font-size: .8rem; }
+      .trust-item small { font-size: .69rem; }
+      .trust-icon { font-size: 1.2rem; }
+      section { padding: 68px 0; }
+      .section-heading { margin-bottom: 27px; }
+      .lots-photo { border-radius: 15px; }
+      .lots-photo img { width: 100%; height: auto; object-fit: contain; }
+      .area-tags { gap: 9px; }
+      .area-tag { padding: 10px 13px; font-size: .82rem; }
+      .step-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 30px; }
+      .step-card { padding: 21px; }
+      .step-number { margin-bottom: 14px; }
+      .about-box { padding: 22px; gap: 25px; border-radius: 20px; }
+      .about-emblem { min-height: 160px; }
+      .about-emblem .initials { font-size: 3.8rem; }
+      .lead-grid { gap: 30px; }
+      .lead-form { padding: 23px 18px; border-radius: 17px; }
+      .form-grid { grid-template-columns: 1fr; gap: 13px; }
       .field.full { grid-column: auto; }
-      .footer-top, .footer-bottom { flex-direction: column; }
-      .footer-info { text-align: left; }
-      .footer-bottom { gap: 8px; }
-      .whatsapp-float { right: 16px; bottom: 16px; width: 52px; height: 52px; }
+      .closing { padding: 62px 0; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .whatsapp-float { right: 15px; bottom: 15px; width: 54px; height: 54px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -524,88 +274,282 @@
 <body>
   <div class="topbar">
     <div class="container topbar-inner">
-      <span><strong>Bartolomeu Pereira</strong> • Especialista em Lotes e Loteamentos</span>
-      <span>Consultoria imobiliária de alto padrão</span>
+      <span>Atendimento em Goiânia e região metropolitana</span>
+      <span>Compra de lotes com orientação e transparência</span>
     </div>
   </div>
 
   <header>
-    <nav class="container nav" aria-label="Navegação principal">
+    <div class="container nav">
       <a class="brand" href="#inicio" aria-label="Bartolomeu Pereira - início">
-        <span class="brand-mark">B</span>
-        <span>
-          <span class="brand-name">Bartolomeu Pereira</span>
-          <span class="brand-sub">Lotes &amp; Investimentos</span>
-        </span>
+        <span class="brand-mark">BP</span>
+        <span><strong>Bartolomeu Pereira</strong><small>Consultoria em lotes e terrenos</small></span>
       </a>
-      <div class="nav-links">
-        <a href="#loteamentos">Loteamentos</a>
-        <a href="#etapas">Como funciona</a>
-        <a href="#autoridade">Atendimento</a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#lotes">Lotes e terrenos</a>
+        <a href="#regiao">Região</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#sobre">Sobre</a>
         <a href="#duvidas">Dúvidas</a>
-      </div>
-      <a class="btn btn-navy" href="#pre-cadastro">Avaliar lotes <span aria-hidden="true">↗</span></a>
-    </nav>
+      </nav>
+      <a class="btn" href="https://wa.me/556295746565" target="_blank" rel="noopener">Falar no WhatsApp <span aria-hidden="true">↗</span></a>
+    </div>
   </header>
 
   <main>
     <section class="hero" id="inicio">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow">Lotes e loteamentos com critério</span>
-          <h1>Seu futuro começa com a <em>escolha certa</em> do terreno.</h1>
-          <p>Sou Bartolomeu Pereira, corretor especializado na venda de lotes. Ajudo você a encontrar o terreno ideal — seja para construir o projeto da sua família ou investir com foco em valorização — com segurança jurídica e clareza.</p>
+          <span class="eyebrow">Seu próximo passo começa aqui</span>
+          <h1>O terreno certo para construir <em>seus planos.</em></h1>
+          <p>Encontre oportunidades em lotes para construir ou investir em Goiânia e região, com atendimento próximo, informações claras e orientação em cada etapa.</p>
           <div class="hero-actions">
-            <a class="btn btn-gold" href="#pre-cadastro">Quero conhecer os lotes disponíveis <span aria-hidden="true">→</span></a>
-            <a class="btn btn-outline" href="#loteamentos">Ver loteamentos</a>
+            <a class="btn" href="#cadastro">Quero encontrar meu lote <span aria-hidden="true">→</span></a>
+            <a class="btn btn-outline" style="border-color:var(--forest);color:var(--forest)" href="https://wa.me/556295746565" target="_blank" rel="noopener">Conversar com Bartolomeu</a>
           </div>
-          <div class="hero-note">
-            <span aria-hidden="true">✦</span>
-            Atendimento consultivo, transparente e focado no seu objetivo.
-          </div>
+          <div class="hero-note"><span aria-hidden="true">✓</span><span><b>Atendimento transparente</b> para você decidir com mais segurança.</span></div>
         </div>
-
-        <div class="authority-card">
-          <img
-            class="authority-img"
-            src="1000739252.jpg"
-            alt="Bartolomeu Pereira — Corretor de Alto Padrão especializado em lotes e investimentos"
-            fetchpriority="high"
-          >
-          <div class="authority-caption">
-            Bartolomeu Pereira • Orientação segura para construir ou investir em lotes.
-          </div>
+        <div class="hero-visual">
+          <img src="1000739252.jpg" alt="Bartolomeu Pereira, corretor de imóveis, em imagem profissional de apresentação" fetchpriority="high">
+          <div class="hero-caption"><strong>Confiança em cada escolha.</strong><span>Atendimento humano do primeiro contato à sua decisão.</span></div>
         </div>
       </div>
     </section>
 
-    <section class="trust-strip" aria-label="Diferenciais do atendimento">
+    <div class="trust-strip" aria-label="Diferenciais do atendimento">
       <div class="container trust-grid">
-        <div class="trust-item">
-          <span class="trust-icon" aria-hidden="true">✓</span>
-          <span><strong>Compra segura</strong><small>Análise clara da documentação e do empreendimento.</small></span>
+        <div class="trust-item"><span class="trust-icon" aria-hidden="true">◇</span><span><strong>Compra orientada</strong><small>Mais clareza para decidir</small></span></div>
+        <div class="trust-item"><span class="trust-icon" aria-hidden="true">⌖</span><span><strong>Boa localização</strong><small>Opções na região metropolitana</small></span></div>
+        <div class="trust-item"><span class="trust-icon" aria-hidden="true">↗</span><span><strong>Visão de investimento</strong><small>Potencial de valorização a avaliar</small></span></div>
+        <div class="trust-item"><span class="trust-icon" aria-hidden="true">♡</span><span><strong>Atendimento próximo</strong><small>Respeito ao seu momento</small></span></div>
+      </div>
+    </div>
+
+    <section class="lots-section" id="lotes">
+      <div class="container lots-grid">
+        <div class="lots-photo">
+          <img src="1000739200.jpg" alt="Vista aérea de loteamento e terrenos na região" loading="lazy">
         </div>
-        <div class="trust-item">
-          <span class="trust-icon" aria-hidden="true">◈</span>
-          <span><strong>Atendimento personalizado</strong><small>Foco no seu perfil: moradia ou investimento.</small></span>
-        </div>
-        <div class="trust-item">
-          <span class="trust-icon" aria-hidden="true">↗</span>
-          <span><strong>Potencial de valorização</strong><small>Seleção criteriosa de áreas e loteamentos.</small></span>
+        <div class="lots-copy">
+          <span class="eyebrow">Lotes e oportunidades</span>
+          <h2>Um bom terreno pode ser o começo de grandes projetos.</h2>
+          <p>Seja para construir sua casa ou investir pensando no futuro, o primeiro passo é encontrar uma opção que faça sentido para seus objetivos e seu orçamento.</p>
+          <ul class="check-list">
+            <li>Lotes em bairros abertos.</li>
+            <li>Terrenos para construir e tirar projetos do papel.</li>
+            <li>Opções para quem busca investir e acompanhar o potencial de valorização.</li>
+            <li>Orientação para entender localização, condições e próximos passos.</li>
+          </ul>
+          <a class="btn" href="#cadastro">Quero conhecer as opções <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
 
-    <section class="section" id="loteamentos">
-      <div class="container lots-grid">
-        <div class="lots-media">
-          <img
-            class="lots-photo"
-            src="1000739200.jpg"
-            alt="Vista aérea de loteamento planejado com quadras, ruas abertas e áreas verdes"
-            loading="lazy"
-          >
-          <div class="lots-tag">Loteamentos planejados • Escolha de quadras e lotes</div>
+    <section class="areas" id="regiao">
+      <div class="container">
+        <div class="areas-head">
+          <div class="section-heading">
+            <span class="eyebrow">Presença regional</span>
+            <h2>Oportunidades em Goiânia e cidades vizinhas.</h2>
+            <p class="section-intro">Atendimento em diferentes regiões para ajudar você a encontrar um terreno alinhado ao que procura.</p>
+          </div>
         </div>
+        <div class="area-tags" aria-label="Cidades atendidas">
+          <span class="area-tag">Aparecida de Goiânia</span>
+          <span class="area-tag">Goiânia</span>
+          <span class="area-tag">Abadia de Goiás</span>
+          <span class="area-tag">Aragoiânia</span>
+          <span class="area-tag">Trindade</span>
+          <span class="area-tag">Cidades vizinhas</span>
+        </div>
+      </div>
+    </section>
 
-        <div cla
+    <section class="steps" id="como-funciona">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Uma jornada mais simples</span>
+          <h2>Da primeira conversa à escolha do seu terreno.</h2>
+          <p class="section-intro">Um processo organizado para entender suas necessidades, conhecer opções e avançar com mais tranquilidade.</p>
+        </div>
+        <div class="step-grid">
+          <article class="step-card"><span class="step-number">01</span><h3>Conte o que procura</h3><p>Compartilhe a região, o objetivo e a faixa de investimento que tem em mente.</p></article>
+          <article class="step-card"><span class="step-number">02</span><h3>Conheça as opções</h3><p>Converse sobre terrenos que correspondam ao seu perfil e aos critérios definidos.</p></article>
+          <article class="step-card"><span class="step-number">03</span><h3>Avalie com calma</h3><p>Confira localização, características, documentação e condições antes de decidir.</p></article>
+          <article class="step-card"><span class="step-number">04</span><h3>Avance com clareza</h3><p>Com as informações em mãos, entenda os próximos passos para sua negociação.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="sobre">
+      <div class="container">
+        <div class="about-box">
+          <div class="about-emblem" aria-label="Identidade visual BP">
+            <div><span class="initials">BP</span><span>Bartolomeu Pereira</span></div>
+          </div>
+          <div class="about-copy">
+            <span class="eyebrow">Atendimento com propósito</span>
+            <h2>Mais do que encontrar um lote, ajudar você a fazer uma boa escolha.</h2>
+            <p>Bartolomeu Pereira atua no atendimento a pessoas que buscam lotes e terrenos em Goiânia, Aparecida de Goiânia e cidades próximas. O compromisso é ouvir seus planos, apresentar informações com transparência e ajudar você a avaliar as opções com atenção.</p>
+            <p>Cada compra tem uma história e um objetivo. Por isso, o atendimento começa entendendo o que é importante para você.</p>
+            <a class="btn" href="https://wa.me/556295746565" target="_blank" rel="noopener">Fale diretamente com Bartolomeu</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lead-section" id="cadastro">
+      <div class="container lead-grid">
+        <div class="lead-copy">
+          <span class="eyebrow">Pré-cadastro de interesse</span>
+          <h2>Vamos encontrar um terreno que combine com seus planos?</h2>
+          <p>Preencha seus dados e conte um pouco sobre o que procura. As informações serão organizadas em uma mensagem para você enviar diretamente pelo WhatsApp.</p>
+          <div class="lead-promise">Sem compromisso: primeiro, vamos entender o que você precisa.</div>
+        </div>
+        <form class="lead-form" id="leadForm">
+          <h3>Conte o que você procura</h3>
+          <p class="form-subtitle">Leva menos de um minuto para preencher.</p>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="nome">Seu nome</label>
+              <input id="nome" name="nome" type="text" placeholder="Como podemos chamar você?" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="telefone">Seu telefone</label>
+              <input id="telefone" name="telefone" type="tel" placeholder="(62) 99999-9999" autocomplete="tel" required>
+            </div>
+            <div class="field">
+              <label for="objetivo">Qual é seu objetivo?</label>
+              <select id="objetivo" name="objetivo" required>
+                <option value="">Selecione</option>
+                <option>Construir minha casa</option>
+                <option>Investir</option>
+                <option>Conhecer oportunidades</option>
+                <option>Outro objetivo</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cidade">Região de interesse</label>
+              <select id="cidade" name="cidade" required>
+                <option value="">Selecione uma região</option>
+                <option>Aparecida de Goiânia</option>
+                <option>Goiânia</option>
+                <option>Abadia de Goiás</option>
+                <option>Aragoiânia</option>
+                <option>Trindade</option>
+                <option>Outra cidade da região</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="investimento">Faixa de investimento</label>
+              <select id="investimento" name="investimento">
+                <option value="">Prefiro conversar</option>
+                <option>Até R$ 50 mil</option>
+                <option>R$ 50 mil a R$ 100 mil</option>
+                <option>R$ 100 mil a R$ 150 mil</option>
+                <option>Acima de R$ 150 mil</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="detalhes">Mais alguma informação? (opcional)</label>
+              <textarea id="detalhes" name="detalhes" placeholder="Conte, por exemplo, o tamanho ou a localização que imagina."></textarea>
+            </div>
+          </div>
+          <button class="btn form-submit" type="submit">Enviar pré-cadastro pelo WhatsApp <span aria-hidden="true">↗</span></button>
+          <p class="privacy-note">Ao clicar, o WhatsApp será aberto com sua mensagem pronta para envio.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="faq" id="duvidas">
+      <div class="container faq-wrap">
+        <div class="section-heading">
+          <span class="eyebrow">Perguntas frequentes</span>
+          <h2>Informação para decidir com tranquilidade.</h2>
+          <p class="section-intro">Algumas respostas para quem está começando a procurar um lote ou terreno.</p>
+        </div>
+        <details><summary>Quais tipos de terrenos posso consultar?</summary><p>O atendimento é voltado principalmente a lotes em bairros abertos, terrenos para construção e opções para quem deseja investir.</p></details>
+        <details><summary>Em quais cidades há atendimento?</summary><p>Aparecida de Goiânia, Goiânia, Abadia de Goiás, Aragoiânia, Trindade e cidades vizinhas.</p></details>
+        <details><summary>Posso procurar um terreno mesmo sem ter decidido a região?</summary><p>Sim. Conte seu objetivo e suas preferências para conversar sobre as regiões que podem fazer sentido para sua busca.</p></details>
+        <details><summary>Como faço para saber as condições de um lote?</summary><p>Entre em contato para consultar as informações disponíveis sobre cada oportunidade, como localização, características e condições comerciais.</p></details>
+        <details><summary>O pré-cadastro representa uma compra?</summary><p>Não. O formulário apenas prepara uma mensagem de interesse para iniciar a conversa pelo WhatsApp. Não representa proposta, reserva ou compromisso de compra.</p></details>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="container">
+        <span class="eyebrow">Seu próximo capítulo pode começar aqui</span>
+        <h2>O lugar dos seus planos merece uma escolha bem pensada.</h2>
+        <p>Converse com Bartolomeu Pereira e comece a procurar seu lote com mais informação, atenção e confiança.</p>
+        <a class="btn btn-light" href="https://wa.me/556295746565" target="_blank" rel="noopener">Chamar no WhatsApp <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Bartolomeu Pereira</strong>
+        <span>Atendimento em lotes e terrenos • Goiânia e região</span>
+        <div class="creci">CRECI: informação a inserir quando disponível.</div>
+      </div>
+      <div class="footer-legal">© <span id="year"></span> Bartolomeu Pereira. Todos os direitos reservados.</div>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/556295746565" target="_blank" rel="noopener" aria-label="Falar com Bartolomeu Pereira pelo WhatsApp">✆</a>
+
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    menuButton.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.textContent = isOpen ? '×' : '☰';
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.textContent = '☰';
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.getElementById('leadForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const form = new FormData(this);
+      const nome = (form.get('nome') || '').trim();
+      const telefone = (form.get('telefone') || '').trim();
+      const objetivo = form.get('objetivo') || '';
+      const cidade = form.get('cidade') || '';
+      const investimento = form.get('investimento') || 'Prefiro conversar';
+      const detalhes = (form.get('detalhes') || '').trim();
+
+      const mensagem = [
+        'Olá, Bartolomeu! Gostaria de receber informações sobre lotes e terrenos.',
+        '',
+        `Nome: ${nome}`,
+        `Telefone: ${telefone}`,
+        `Objetivo: ${objetivo}`,
+        `Região de interesse: ${cidade}`,
+        `Faixa de investimento: ${investimento}`,
+        detalhes ? `Informações adicionais: ${detalhes}` : ''
+      ].filter(Boolean).join('\n');
+
+      const whatsappUrl = 'https://wa.me/556295746565?text=' + encodeURIComponent(mensagem);
+      window.open(whatsappUrl, '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
+'''
+
+out = Path("/mnt/data/index.html")
+out.write_text(html, encoding="utf-8")
+print(f"Arquivo criado: {out} ({out.stat().st_size:,} bytes)")
